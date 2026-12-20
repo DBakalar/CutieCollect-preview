@@ -1799,8 +1799,8 @@ function showTreats() {
   const regular=state.zeusInventory?.cupcakes || 0;
   const cupcakes=THEMES.map(theme=>({theme,count:theme==='Original'?regular:state.cupcakes?.[theme]?.available||0}))
     .filter(item=>item.count).map(({theme,count})=>'<div style="display:inline-grid;text-align:center;margin:12px">'+
-      art(cupcakeArt(theme),theme+' cupcake','width:120px;height:120px;object-fit:contain')+
-      '<strong>'+escapeHtml(theme)+' cupcake × '+count+'</strong></div>').join('');
+      art(cupcakeArt(theme),(theme==='Original'?'Vanilla':theme)+' cupcake','width:120px;height:120px;object-fit:contain')+
+      '<strong>'+escapeHtml(theme==='Original'?'Vanilla':theme)+' cupcake × '+count+'</strong></div>').join('');
   const pets=state.owned.map((code,index)=>{
     const pet=creatureIdentity(code);
     if (pet.family==='Pegasus') return '';
@@ -1811,9 +1811,9 @@ function showTreats() {
     .map(theme=>'<option value="'+theme+'">'+theme+'</option>').join('');
   const transform=themed?'<p>Use a themed cupcake:</p><select id="transformTheme">'+themed+'</select><select id="transformPet">'+pets+'</select>'+button('transform','Transform creature'):'';
   const pegasus=state.owned.filter(code=>code.startsWith('12:'));
-  const summon=pegasus.length?'<h3>Zeus’s cupcake exchange</h3><p>Send a Pegasus with 25 Stardust.</p><select id="summonPet">'+
+  const summon=pegasus.length?'<h3>Zeus’s cupcake exchange</h3><p>Choose a Pegasus to visit Zeus. Each visit costs 25 Stardust and brings back one cupcake. Your Pegasus stays in your collection.</p><p>An Original Pegasus brings a Vanilla cupcake. A themed Pegasus brings a cupcake with the same theme.</p><select id="summonPet" aria-label="Choose a Pegasus">'+
     pegasus.map(code=>'<option value="'+code+'">'+escapeHtml(creatureIdentity(code).name)+'</option>').join('')+
-    '</select>'+button('summon','Summon Zeus'):' ';
+    '</select>'+button('summon','Visit Zeus · 25 Stardust'):' ';
   openPanel('inventory','Treats',cupcakes||'<p>No cupcakes yet.</p>');
   $('panelContent').insertAdjacentHTML('beforeend',feed+transform+summon);
 }
@@ -1821,13 +1821,16 @@ function showStudio(view='shelf',id=null) {
   normalizeStudio(state);
   if (view==='shelf') {
     const covers=notebookCatalog(state).map(book=>'<div style="display:inline-grid;text-align:center;margin:12px;max-width:170px">'+
-      art(book.art,book.name,'width:150px;height:190px;object-fit:contain')+'<strong>'+escapeHtml(book.name)+'</strong>'+button('preview-book','Look closer','data-code="'+book.id+'"')+'</div>').join('');
+      art(book.art,book.name,'width:150px;height:190px;object-fit:contain')+'<strong>'+escapeHtml(book.name)+'</strong>'+
+      '<span>'+(book.owned?'Owned':book.price+' Stardust')+'</span>'+
+      (!book.owned&&!book.creatureOwned?'<span>Find '+escapeHtml(book.name)+' to unlock</span>':'')+
+      button(book.owned?'open-book':'preview-book',book.owned?'Write':'Look closer','data-code="'+book.id+'"')+'</div>').join('');
     openPanel('stories','Story Studio','<p>Choose a notebook for your stories.</p>'+covers);return;
   }
   if (view==='preview') {
     const book=notebookCatalog(state).find(item=>item.id===id);
     if (!book) return;
-    const action=book.owned?button('open-book','Open notebook','data-code="'+id+'"'):
+    const action=book.owned?button('open-book','Write','data-code="'+id+'"'):
       button('buy-book','Buy for '+book.price+' Stardust','data-code="'+id+'"'+(book.creatureOwned?'':' disabled'));
     openPanel('book-preview',book.name,button('studio','← All notebooks')+'<div style="text-align:center">'+
       art(book.art,book.name,'max-width:min(75vw,430px);max-height:460px;object-fit:contain')+
