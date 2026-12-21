@@ -2154,6 +2154,7 @@ document.querySelectorAll('[data-panel]').forEach(control=>control.addEventListe
   else if (panel==='profiles' || panel==='parent') showProfiles();
 }));
 $('openNursery').addEventListener('click',showNursery);
+document.querySelector('.lesson-tools [data-action="goal"]').addEventListener('click',showGoal);
 $('tabLessons').addEventListener('click',closePanel);
 $('tabSettings').addEventListener('click',showSettings);
 $('heroArt').addEventListener('click',()=>showCollection());
