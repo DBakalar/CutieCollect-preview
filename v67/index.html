@@ -377,12 +377,26 @@ body{background-image:radial-gradient(circle at 3% 30%,#fff9 0 22px,transparent 
 .main #keyboard .physical-key{width:auto;max-width:none!important;height:clamp(34px,5.3vh,44px)!important;font-size:18px!important}
 .main #keyboard:before,.main #keyboard:after{display:none!important}
 }
+</style><style id="visual-submenus">
+.family-browser,.treat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:14px}
+.family-card,.treat-choice{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px;border:1px solid #e5ddeb;border-radius:18px;background:#fff;box-shadow:0 3px 10px #40275008}
+.family-card img,.treat-choice img{display:block;width:100%;height:125px;object-fit:contain;pointer-events:none}
+.family-card:hover,.treat-choice:hover{border-color:#9e7abe;background:#faf5ff;transform:translateY(-2px)}
+.family-card .family-count{display:flex;justify-content:space-between;width:100%;color:#756080;font-size:12px}.family-count span{font-size:23px;line-height:14px}
+.treat-workshop{display:grid;gap:22px}.treat-section{padding:18px;border:1px solid #e8dfed;border-radius:20px;background:#fff}.treat-section h3,.bookcase h3{margin:0;font-size:21px;color:#49365f}.treat-section p,.bookcase p{color:#6c6077;line-height:1.5}
+.treat-section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.treat-section-title>span{font-size:13px;background:#faf3db;border-radius:20px;padding:7px 12px}
+.treat-choice[aria-pressed=true],.cupcake-choice[aria-pressed=true]{border:2px solid #8555a6;background:#f4eafa;box-shadow:0 0 0 2px #e7d7ef}
+.treat-choice[aria-pressed=true]:after{content:'✓';position:absolute;right:8px;top:8px;background:#80559a;color:white;border-radius:50%;width:23px;height:23px;display:grid;place-items:center}
+.treat-choice small{font-weight:500;color:#756080}.summon-result{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;padding:12px;background:#faf6ed;border-radius:16px}.summon-result img{width:65px;height:65px;object-fit:contain}.summon-result button{margin-left:auto;background:#80559a;color:#fff}.summon-result button:disabled{opacity:.5;cursor:default}
+.cupcake-tray{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.cupcake-choice{min-width:0;padding:8px 3px;display:flex;flex-direction:column;align-items:center;gap:4px;border-radius:14px;background:#fff;border:1px solid #ded5e6;font-size:11px;cursor:grab}.cupcake-choice img{width:100%;height:66px;object-fit:contain;pointer-events:none}.cupcake-choice:disabled{opacity:.4;cursor:default}.cupcake-choice span{font-size:12px}.feed-pet{border-style:dashed}.feed-pet:hover{border-style:solid}.treat-workshop #feedStatus{min-height:42px;font-size:14px}
+.bookcase{margin:8px 0 28px}.bookcase-shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:24px 16px;padding:18px 12px 8px;background:#fbf7ef;border:1px solid #eee4d5;border-radius:18px}.shelf-book{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;border:0;border-bottom:9px solid #ccb697;border-radius:4px;padding:10px 8px 12px;background:transparent;box-shadow:0 6px 7px -6px #65513b;font-size:13px}.shelf-cover{position:relative;display:block;width:100%;max-width:150px}.shelf-cover img{display:block;width:100%;height:190px;object-fit:contain;filter:drop-shadow(3px 5px 3px #40302030)}.shelf-book:hover{background:#f1e7f5}.shelf-book:hover .shelf-cover{transform:translateY(-4px)}.book-write{position:absolute;bottom:8px;right:3px;background:#80559a;color:#fff;border:3px solid white;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-size:22px}.book-price{padding:5px 12px;background:#fff2ca;color:#665120;border-radius:20px;font-size:13px}.shelf-book small{font-size:11px;color:#756080}.notebook-shop{border-top:1px solid #e8deeb;padding-top:24px}
+.hero-guidance{position:absolute;right:16px;bottom:12px;display:flex;align-items:center;gap:8px;padding:8px 12px;background:#fffffff2;border:1px solid #e7d9ed;border-radius:14px;color:#554361;font-size:13px;z-index:2}.hero-guidance select{border:1px solid #cdbed9;border-radius:8px;padding:5px;background:#fff;color:#49365f}
+@media(max-width:600px){.cupcake-tray{grid-template-columns:repeat(4,minmax(0,1fr))}.treat-section{padding:12px}.family-browser,.treat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.treat-choice img,.family-card img{height:110px}.bookcase-shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 8px;padding:10px 6px}.shelf-cover img{height:160px}.hero-guidance{right:6px;bottom:5px;padding:5px 8px;font-size:11px}.hero-guidance select{font-size:11px;max-width:125px}}
 </style></head><body><div class="shell"><header class="top"><div class="brand"><img loading="lazy" decoding="async" src="../assets/legacy/23032eefcdea50c57f928e0ef574b7bb8fb04c70c432679f19edf9800917f229.png" alt="Cutie Collect"></div><nav class="nav" aria-label="Main navigation">
  <button type="button" id="tabLessons" class="nav-selected">📖 <span>Lessons</span></button>
- <button data-panel="collection" type="button">🐱 <span>Collection</span></button>
  <button data-panel="stories" type="button" id="tabStories">✍️ <span>Story Studio</span></button>
  <button type="button" id="tabSettings">⚙️ <span>Settings</span></button>
- </nav><div class="stat">✨ <span id="dust">0</span></div></header><div class="main"><main class="panel"><div class="hero" aria-label="Your chosen companion"><div class="hero-stars" aria-hidden="true">✦ ✨ ⭐ ✦ ✨</div><div class="hero-art" id="heroArt"></div><div class="hero-name" id="heroName">Your companion</div><div class="hero-pick">Pick a different companion from your collection →</div></div><div class="lesson-board"><div class="lessonhead"><div><div class="eyebrow" id="unit">UNIT 1</div><h2 id="lessonTitle" style="margin:4px 0">Meet F and J</h2></div><select id="lessonSelect" aria-label="Choose a lesson"></select></div><div class="row" style="justify-content:space-between;margin-top:12px"><span class="mini" id="taskCount"></span><label class="mini">Guidance <select id="hintMode"><option value="full">Full guide</option><option value="assist">Hints when needed</option><option value="independent">Independent</option></select></label><button id="hintBtn">Show hint</button></div><div class="prompt" id="prompt"></div><input id="typing" class="typing" aria-label="Type the displayed text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><div class="message" id="message">Type the highlighted character.</div><div class="keyboard" id="keyboard"></div><div class="fingers" id="fingers"></div><div class="guide" id="guide"></div><div class="row" style="justify-content:space-between"><span class="mini" id="accuracy"></span><button id="nextLesson" class="hidden">Next lesson →</button></div><div class="dash-meters" aria-label="Typing progress">
+ </nav><div class="stat">✨ <span id="dust">0</span></div></header><div class="main"><main class="panel"><div class="hero" aria-label="Your chosen companion"><div class="hero-stars" aria-hidden="true">✦ ✨ ⭐ ✦ ✨</div><div class="hero-art" id="heroArt"></div><label class="hero-guidance">Guidance <select id="hintMode"><option value="full">Full guide</option><option value="assist">Hints when needed</option><option value="independent">Independent</option></select></label></div><div class="lesson-board"><div class="lessonhead"><div><div class="eyebrow" id="unit">UNIT 1</div><h2 id="lessonTitle" style="margin:4px 0">Meet F and J</h2></div><select id="lessonSelect" aria-label="Choose a lesson"></select></div><div class="row" style="justify-content:space-between;margin-top:12px"><span class="mini" id="taskCount"></span><button id="hintBtn">Show hint</button></div><div class="prompt" id="prompt"></div><input id="typing" class="typing" aria-label="Type the displayed text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><div class="message" id="message">Type the highlighted character.</div><div class="keyboard" id="keyboard"></div><div class="fingers" id="fingers"></div><div class="guide" id="guide"></div><div class="row" style="justify-content:space-between"><span class="mini" id="accuracy"></span><button id="nextLesson" class="hidden">Next lesson →</button></div><div class="dash-meters" aria-label="Typing progress">
  <section class="dash-meter-card"><div class="meter-title">🎯 Accuracy <span>(last 20)</span></div><div class="meter-track"><div class="meter-fill accuracy-fill" id="accuracyBar"></div></div><div class="meter-caption"><span id="accuracyValue">Ready to practice</span><b>Keep trying your best! ✨</b></div></section>
  <section class="dash-meter-card"><div class="meter-title">📖 Lesson Progress</div><div class="meter-track"><div class="meter-fill lesson-fill" id="lessonBar"></div></div><div class="meter-caption" id="lessonValue">0 / 0 characters</div></section>
  </div></main><aside class="lesson-tools" aria-label="Collection and rewards">
@@ -1659,7 +1673,6 @@ function render() {
   let img=$('heroArt').querySelector('img');
   if (!img) {img=document.createElement('img');$('heroArt').append(img);}
   img.src=pet.art;img.alt=pet.name;
-  $('heroName').textContent=pet.name;
   const today=dailyGoal().count;
   $('dashGoalText').textContent=Math.min(5,today)+' / 5';
   $('dashCount').textContent=new Set(state.owned).size+' / 91';
@@ -1772,9 +1785,10 @@ function showNursery() {
 }
 function showCollection(speciesId=null) {
   if (speciesId===null) {
-    const rows=familyRows(state).map(row=>'<div style="display:inline-grid;text-align:center;margin:10px;min-width:130px">'+
-      art(row.representative,row.family,'width:120px;height:120px;object-fit:contain')+
-      '<strong>'+escapeHtml(row.family)+'</strong><span>'+row.ownedForms+' / 7 forms</span>'+button('family','See family','data-species="'+row.id+'"')+'</div>').join('');
+    const rows='<div class="family-browser">'+familyRows(state).map(row=>
+      '<button type="button" class="family-card" data-action="family" data-species="'+row.id+'" aria-label="Explore '+escapeHtml(row.family)+' family">'+
+      art(row.representative,row.family)+'<strong>'+escapeHtml(row.family)+'</strong>'+
+      '<span class="family-count">'+row.ownedForms+' / 7 <span aria-hidden="true">›</span></span></button>').join('')+'</div>';
     openPanel('collection','Collection',rows);return;
   }
   const forms=familyForms(state,speciesId).map(form=>'<div style="display:inline-grid;text-align:center;margin:10px;min-width:130px">'+
@@ -1783,37 +1797,65 @@ function showCollection(speciesId=null) {
     (form.owned?button('select-pet',form.companion?'Your companion':'Choose companion','data-code="'+form.code+'"'):'')+'</div>').join('');
   openPanel('family',creatureIdentity(speciesId+':Original').family,button('collection','← All families')+'<div>'+forms+'</div>');
 }
-function showTreats() {
-  const regular=state.zeusInventory?.cupcakes || 0;
-  const cupcakes=THEMES.map(theme=>({theme,count:theme==='Original'?regular:state.cupcakes?.[theme]?.available||0}))
-    .filter(item=>item.count).map(({theme,count})=>'<div style="display:inline-grid;text-align:center;margin:12px">'+
-      art(cupcakeArt(theme),(theme==='Original'?'Vanilla':theme)+' cupcake','width:120px;height:120px;object-fit:contain')+
-      '<strong>'+escapeHtml(theme==='Original'?'Vanilla':theme)+' cupcake × '+count+'</strong></div>').join('');
-  const pets=state.owned.map((code,index)=>{
-    const pet=creatureIdentity(code);
-    if (pet.family==='Pegasus') return '';
-    return '<option value="'+index+'">'+escapeHtml(pet.name)+' ('+escapeHtml(pet.theme)+')</option>';
-  }).join('');
-  const feed=regular?'<p>Give a vanilla cupcake to a creature:</p><select id="feedPet">'+pets+'</select>'+button('feed','Feed cupcake'):'';
-  const themed=THEMES.filter(theme=>theme!=='Original' && state.cupcakes?.[theme]?.available>0)
-    .map(theme=>'<option value="'+theme+'">'+theme+'</option>').join('');
-  const transform=themed?'<p>Use a themed cupcake:</p><select id="transformTheme">'+themed+'</select><select id="transformPet">'+pets+'</select>'+button('transform','Transform creature'):'';
-  const pegasus=state.owned.filter(code=>code.startsWith('12:'));
-  const summon=pegasus.length?'<h3>Zeus’s cupcake exchange</h3><p>Choose a Pegasus to visit Zeus. Each visit costs 25 Stardust and brings back one cupcake. Your Pegasus stays in your collection.</p><p>An Original Pegasus brings a Vanilla cupcake. A themed Pegasus brings a cupcake with the same theme.</p><select id="summonPet" aria-label="Choose a Pegasus">'+
-    pegasus.map(code=>'<option value="'+code+'">'+escapeHtml(creatureIdentity(code).name)+'</option>').join('')+
-    '</select>'+button('summon','Visit Zeus · 25 Stardust'):' ';
-  openPanel('inventory','Treats',cupcakes||'<p>No cupcakes yet.</p>');
-  $('panelContent').insertAdjacentHTML('beforeend',feed+transform+summon);
+let selectedCupcake=null,selectedPegasus=null,draggedCupcake=null;
+function cupcakeCount(theme) {
+  return theme==='Original' ? state.zeusInventory?.cupcakes || 0 : state.cupcakes?.[theme]?.available || 0;
 }
+function selectCupcake(theme) {
+  if (!THEMES.includes(theme) || !cupcakeCount(theme)) return;
+  selectedCupcake=theme;
+  $('panelContent').querySelectorAll('[data-action="choose-cupcake"]').forEach(card=>
+    card.setAttribute('aria-pressed',String(card.dataset.theme===theme)));
+  $('feedStatus').textContent=(theme==='Original'?'Vanilla':theme)+' selected. Drag it to a creature, or click a creature below.';
+}
+function showTreats() {
+  selectedCupcake=null;
+  const pegasus=[...new Set(state.owned.filter(code=>code.startsWith('12:')))];
+  if (!pegasus.includes(selectedPegasus)) selectedPegasus=pegasus[0] || null;
+  const summonCards=pegasus.map(code=>{
+    const pet=creatureIdentity(code);
+    return '<button type="button" class="treat-choice" data-action="choose-pegasus" data-code="'+code+'" aria-pressed="'+(code===selectedPegasus)+'">'+
+      art(pet.art,pet.name)+'<strong>'+escapeHtml(pet.name)+'</strong><small>'+escapeHtml(pet.theme)+'</small></button>';
+  }).join('');
+  const reward=selectedPegasus?.split(':')[1] || 'Original';
+  const summon='<section class="treat-section"><div class="treat-section-title"><h3>Summon Zeus</h3><span>✨ '+state.stardust+' Stardust</span></div>'+
+    '<p>Choose a Pegasus. A visit costs 25 Stardust and brings one matching cupcake. Your Pegasus stays with you.</p>'+
+    (pegasus.length?'<div class="treat-grid">'+summonCards+'</div><div class="summon-result">'+
+      art(cupcakeArt(reward),(reward==='Original'?'Vanilla':reward)+' cupcake')+
+      '<span>Receive one <strong>'+(reward==='Original'?'Vanilla':reward)+' cupcake</strong></span>'+
+      button('summon','Visit Zeus · 25 Stardust',state.stardust<25?'disabled':'')+'</div>'+
+      (state.stardust<25?'<p>Collect '+(25-state.stardust)+' more Stardust for a visit.</p>':''):
+      '<p>Keep practicing to meet your first Pegasus.</p>')+'</section>';
+  const cupcakes=THEMES.map(theme=>{
+    const count=cupcakeCount(theme),name=theme==='Original'?'Vanilla':theme;
+    return '<button type="button" class="cupcake-choice" data-action="choose-cupcake" data-theme="'+theme+'" draggable="'+(count>0)+'" aria-pressed="false" aria-label="'+name+' cupcake, '+count+' available" '+(count?'':'disabled')+'>'+
+      art(cupcakeArt(theme),name+' cupcake')+'<strong>'+name+'</strong><span>× '+count+'</span></button>';
+  }).join('');
+  const seen=new Set();
+  const pets=state.owned.map((code,index)=>{
+    if (code.startsWith('12:') || seen.has(code)) return '';
+    seen.add(code);const pet=creatureIdentity(code);
+    return '<button type="button" class="treat-choice feed-pet" data-action="feed-pet" data-index="'+index+'" aria-label="Give selected cupcake to '+escapeHtml(pet.name)+'">'+
+      art(pet.art,pet.name)+'<strong>'+escapeHtml(pet.name)+'</strong><small>'+escapeHtml(pet.theme)+'</small></button>';
+  }).join('');
+  openPanel('inventory','Treats','<div class="treat-workshop">'+summon+
+    '<section class="treat-section"><h3>Feed a friend</h3><p>Choose a cupcake, then drag it onto a friend. You can also click or tap the cupcake and then the friend.</p>'+
+    '<div class="cupcake-tray">'+cupcakes+'</div><p id="feedStatus" role="status">Vanilla gives a happy heart. Themed cupcakes change a creature’s theme.</p>'+
+    '<div class="treat-grid">'+(pets||'<p>Hatch an egg to meet a friend you can feed.</p>')+'</div></section></div>');
+}
+
 function showStudio(view='shelf',id=null) {
   normalizeStudio(state);
   if (view==='shelf') {
-    const covers=notebookCatalog(state).map(book=>'<div style="display:inline-grid;text-align:center;margin:12px;max-width:170px">'+
-      art(book.art,book.name,'width:150px;height:190px;object-fit:contain')+'<strong>'+escapeHtml(book.name)+'</strong>'+
-      '<span>'+(book.owned?'Owned':book.price+' Stardust')+'</span>'+
-      (!book.owned&&!book.creatureOwned?'<span>Find '+escapeHtml(book.name)+' to unlock</span>':'')+
-      button(book.owned?'open-book':'preview-book',book.owned?'Write':'Look closer','data-code="'+book.id+'"')+'</div>').join('');
-    openPanel('stories','Story Studio','<p>Choose a notebook for your stories.</p>'+covers);return;
+    const catalog=notebookCatalog(state);
+    const shelf=(owned)=>'<div class="bookcase-shelf">'+catalog.filter(book=>book.owned===owned).map(book=>
+      '<button type="button" class="shelf-book '+(owned?'my-book':'shop-book')+'" data-action="'+(owned?'open-book':'preview-book')+'" data-code="'+book.id+'" aria-label="'+
+      escapeHtml(owned?'Write in '+book.name:book.name+', '+book.price+' Stardust'+(!book.creatureOwned?', find this creature to unlock':''))+'">'+
+      '<span class="shelf-cover">'+art(book.art,book.name)+(owned?'<span class="book-write" aria-hidden="true">✎</span>':'')+'</span>'+
+      '<strong>'+escapeHtml(book.name)+'</strong>'+
+      (owned?'':'<span class="book-price">✨ '+book.price+'</span>'+(!book.creatureOwned?'<small>🔒 Find '+escapeHtml(book.name)+'</small>':''))+'</button>').join('')+'</div>';
+    openPanel('stories','Story Studio','<section class="bookcase"><h3>My notebooks</h3><p>Choose a cover to start writing.</p>'+shelf(true)+
+      '</section><section class="bookcase notebook-shop"><div class="treat-section-title"><h3>Notebook shop</h3><span>✨ '+state.stardust+' Stardust</span></div><p>New covers for your next story.</p>'+shelf(false)+'</section>');return;
   }
   if (view==='preview') {
     const book=notebookCatalog(state).find(item=>item.id===id);
@@ -1904,8 +1946,15 @@ function panelAction(action,target) {
   if (action==='hatch') {startHatch(index);return;}
   if (action==='finish-zeus') return finishCurrentZeus();
   if (action==='inventory') return showTreats();
+  if (action==='choose-cupcake') return selectCupcake(target.dataset.theme);
+  if (action==='choose-pegasus') {selectedPegasus=code;return showTreats();}
+  if (action==='feed-pet') {
+    if (!selectedCupcake) {$('feedStatus').textContent='Choose a cupcake above first.';return;}
+    return panelAction(selectedCupcake==='Original'?'feed':'transform',{dataset:{index:String(index),theme:selectedCupcake}});
+  }
+
   if (action==='feed') {
-    const recipient=state.owned[Number($('feedPet').value)];
+    const recipient=state.owned[index];
     const result=feedRegularCupcake(state,recipient);
     if (result) {
       adopt(result.state);playCupcakeSound();
@@ -1917,7 +1966,7 @@ function panelAction(action,target) {
     }return;
   }
   if (action==='transform') {
-    const index=Number($('transformPet').value),theme=$('transformTheme').value;
+    const theme=target.dataset.theme;
     const source=state.owned[index],result=transformWithCupcake(state,index,theme);
     if (!result) {
       let status=$('transformStatus');
@@ -1941,7 +1990,7 @@ function panelAction(action,target) {
     return;
   }
   if (action==='summon') {
-    const next=summonZeus(state,$('summonPet').value);
+    const next=summonZeus(state,selectedPegasus);
     if (next) {adopt(next);showZeus();} else $('panelContent').insertAdjacentHTML('beforeend','<p>Save 25 Stardust to summon Zeus.</p>');return;
   }
   if (action==='studio') return showStudio();
@@ -2114,6 +2163,22 @@ $('panelContent').addEventListener('click',event=>{
   const target=event.target.closest('[data-action]');
   if (target) panelAction(target.dataset.action,target);
 });
+$('panelContent').addEventListener('dragstart',event=>{
+  const card=event.target.closest('[data-action="choose-cupcake"]');
+  if (!card || !cupcakeCount(card.dataset.theme)) {event.preventDefault();return;}
+  draggedCupcake=card.dataset.theme;selectCupcake(draggedCupcake);
+  event.dataTransfer.setData('text/plain',draggedCupcake);event.dataTransfer.effectAllowed='move';
+});
+$('panelContent').addEventListener('dragover',event=>{
+  if (draggedCupcake && event.target.closest('.feed-pet')) {event.preventDefault();event.dataTransfer.dropEffect='move';}
+});
+$('panelContent').addEventListener('drop',event=>{
+  const pet=event.target.closest('.feed-pet');
+  if (!pet || !draggedCupcake) return;
+  event.preventDefault();selectedCupcake=draggedCupcake;draggedCupcake=null;
+  panelAction('feed-pet',pet);
+});
+$('panelContent').addEventListener('dragend',()=>{draggedCupcake=null;});
 $('panelContent').addEventListener('input',event=>{
   if (event.target.id==='storyText') {
     const previous=state.draft.text;
