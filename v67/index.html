@@ -392,6 +392,12 @@ body{background-image:radial-gradient(circle at 3% 30%,#fff9 0 22px,transparent 
 .bookcase{margin:8px 0 28px}.bookcase-shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:24px 16px;padding:18px 12px 8px;background:#fbf7ef;border:1px solid #eee4d5;border-radius:18px}.shelf-book{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;border:0;border-bottom:9px solid #ccb697;border-radius:4px;padding:10px 8px 12px;background:transparent;box-shadow:0 6px 7px -6px #65513b;font-size:13px}.shelf-cover{position:relative;display:block;width:100%;max-width:150px}.shelf-cover img{display:block;width:100%;height:190px;object-fit:contain;filter:drop-shadow(3px 5px 3px #40302030)}.shelf-book:hover{background:#f1e7f5}.shelf-book:hover .shelf-cover{transform:translateY(-4px)}.book-write{position:absolute;bottom:8px;right:3px;background:#80559a;color:#fff;border:3px solid white;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-size:22px}.book-price{padding:5px 12px;background:#fff2ca;color:#665120;border-radius:20px;font-size:13px}.shelf-book small{font-size:11px;color:#756080}.notebook-shop{border-top:1px solid #e8deeb;padding-top:24px}
 .hero-guidance{position:absolute;right:16px;bottom:12px;display:flex;align-items:center;gap:8px;padding:8px 12px;background:#fffffff2;border:1px solid #e7d9ed;border-radius:14px;color:#554361;font-size:13px;z-index:2}.hero-guidance select{border:1px solid #cdbed9;border-radius:8px;padding:5px;background:#fff;color:#49365f}
 @media(max-width:600px){.cupcake-tray{grid-template-columns:repeat(4,minmax(0,1fr))}.treat-section{padding:12px}.family-browser,.treat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.treat-choice img,.family-card img{height:110px}.bookcase-shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 8px;padding:10px 6px}.shelf-cover img{height:160px}.hero-guidance{right:6px;bottom:5px;padding:5px 8px;font-size:11px}.hero-guidance select{font-size:11px;max-width:125px}}
+</style><style id="zeus-matching-platter">
+.zeus-platter{position:relative;flex:0 1 380px;width:min(100%,380px);aspect-ratio:4/3;isolation:isolate}
+.zeus-platter-pose{display:block;width:100%;height:100%;object-fit:contain}
+.zeus-platter-cupcake{position:absolute;left:60%;top:44%;width:21%;height:30%;object-fit:contain;transform:translateX(-50%);filter:drop-shadow(0 3px 2px #573a3040);pointer-events:none}
+.zeus-cupcake-name{font-weight:750;text-align:center;margin:0 0 14px}
+@media(max-width:600px){.zeus-platter{flex-basis:100%;max-width:340px}}
 </style></head><body><div class="shell"><header class="top"><div class="brand"><img loading="lazy" decoding="async" src="../assets/legacy/23032eefcdea50c57f928e0ef574b7bb8fb04c70c432679f19edf9800917f229.png" alt="Cutie Collect"></div><nav class="nav" aria-label="Main navigation">
  <button type="button" id="tabLessons" class="nav-selected">📖 <span>Lessons</span></button>
  <button data-panel="stories" type="button" id="tabStories">✍️ <span>Story Studio</span></button>
@@ -1716,13 +1722,16 @@ function showZeus() {
   const title=scene.kind==='pegasus-collection'?'A Pegasus for you!':
     scene.kind==='vanilla-receipt'?'A vanilla cupcake!':'Zeus has arrived!';
   const cupcakeTheme=visit.kind==='paid'?(visit.rewardKind==='themed'?visit.theme:'Original'):null;
-  const cupcakeGraphic=cupcakeTheme?'<div style="display:grid;justify-items:center;gap:4px;margin-bottom:12px">'+
-    art(cupcakeArt(cupcakeTheme),cupcakeTheme+' cupcake','width:min(100%,190px);height:180px;object-fit:contain')+
-    '<strong>'+escapeHtml(cupcakeTheme==='Original'?'Vanilla':cupcakeTheme)+' cupcake</strong></div>':'';
+  const cupcakeName=cupcakeTheme==='Original'?'Vanilla':cupcakeTheme;
+  const zeusGraphic=cupcakeTheme?
+    '<div class="zeus-platter" role="img" aria-label="Zeus holding a '+escapeHtml(cupcakeName)+' cupcake on his platter">'+
+    '<img class="zeus-platter-pose" src="'+zeusArt('empty_tray')+'" alt="">'+
+    '<img class="zeus-platter-cupcake" src="'+cupcakeArt(cupcakeTheme)+'" alt=""></div>':
+    art(image,title,'max-width:min(46vw,340px);max-height:390px;object-fit:contain');
   const content='<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:24px">'+
-    art(image,title,'max-width:min(46vw,340px);max-height:390px;object-fit:contain')+
+    zeusGraphic+
     '<div style="flex:1;min-width:220px;max-width:480px;background:#fff8df;border:5px double #c99b62;border-radius:18px;padding:20px;font-family:Georgia,serif">'+
-    cupcakeGraphic+
+    (cupcakeTheme?'<p class="zeus-cupcake-name">'+escapeHtml(cupcakeName)+' cupcake</p>':'')+
     (scene.dialogue?'<p style="font-size:20px;line-height:1.5">'+escapeHtml(scene.dialogue)+'</p>':'')+
     (scene.word?'<label>Type <strong>'+scene.word+'</strong> to help Zeus <input id="zeusWord" autocomplete="off" autocapitalize="characters" aria-label="Type '+scene.word+'"></label>':
       button('finish-zeus',introduction?'Accept Pegasus':scene.kind==='pegasus-collection'?'Accept Pegasus':'Collect cupcake'))+
